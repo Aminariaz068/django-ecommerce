@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alibaba-like Navbar</title>
+    <!-- Link to Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Link to Custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+    <!-- j query link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- owl  carousel link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <!-- font osam link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header id="header-page" class="header">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+            <!-- Logo and Alibaba Name -->
+            <a class="navbar-brand" href="#">
+                <img src="/static/images/Alibaba-Logo.png" width="90px" alt="Alibaba Logo" height="50px">
+                Alibaba
+            </a>
+
+            <!-- Toggler for Mobile View -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Items -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <!-- <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                            <li><a class="dropdown-item" href="./male_cat.html">Male Category</a></li>
+                            <li><a class="dropdown-item" href="./female_cat.html">Female Category</a></li>
+                            <li><a class="dropdown-item" href="#">Child Category</a></li>
+                        </ul>
+                    </li> -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="deals.html">Deals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-dark my-2 ms-3 my-sm-0" href="{% url 'about' %}">About</a>
+                     </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-auto" method="GET" action="{% url 'search_products' %}">
+    <input class="form-control me-2" type="search" name="q" placeholder="Search for products" aria-label="Search">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+</form>
+
+                <!-- Sign In, Sign Up, and Log Out Buttons -->
+                <div class="d-flex">
+                     {% if user.is_authenticated %}
+                     <h3 class="color-danger">welcome {{ user.username }} </h3>
+                     <button class="btn btn-success text-light ms-2" type="button"><a href="{% url 'user_logout' %}"
+                        class="text-light">logout</a></button>
+                     {% else %}
+                     <button class="btn btn-primary text-light ms-2" type="button"><a href="{% url 'user_register' %}"
+                        class="text-light">Sign up</a></button>
+                    <button class="btn btn-success text-light ms-2" type="button"><a href="{% url 'user_login' %}"
+                            class="text-light">Sign In</a></button>
+                     {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 2nd section of image -->
+    <div class="container-fluid bg-image">
+        <div class="row">
+            <div class="col mt-5 ms-5">
+                <h3 class="mt-5">Learn about Alibaba.com</h3>
+                <h1 class="project-air mt-3">
+                    The leading B2B ecommerce platform for <br>global trade
+                </h1>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 3rd section cards -->
+    <div class="card_bg ">
+        <div class="container">
+            <div class="row cards">
+                <div class="col-3 b card_bg  mt-5 mb-5">
+                    <div class="card c1 " style="width: 17rem;">
+                        <div class="card-body ">
+                            <img src="/static/images/O1CN01IqRqQr1UYmu3AOqmF_!!6000000002530-2-tps-96-96.avif" alt="">
+                            <h3>Millions of business offerings</h3>
+                            <p>Explore products and suppliers for your business from millions of offerings worldwide.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3 card_bg mt-5 mb-5">
+                    <div class="card c1  c " style="width: 17rem;">
+                        <div class="card-body ">
+                            <img src="/static/images/quilty.avif" alt="">
+                            <h3>Assured quality and transactions</h3>
+                            <p>Explore products and suppliers for your business from millions of offerings worldwide.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3  mt-5 mb-5">
+                    <div class="card c1 " style="width: 17rem;">
+                        <div class="card-body ">
+                            <img src="/static/images/trading.avif" alt="">
+                            <h3>One-stop trading solutions</h3>
+                            <p>Explore products and suppliers for your business from millions of offerings worldwide.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3 card_bg mt-5 mb-5">
+                    <div class="card c1 " style="width: 17rem;">
+                        <div class="card-body ">
+                            <img src="/static/images/experience.avif" alt="">
+                            <h3>Tailored trading experience</h3>
+                            <p>Explore products and suppliers for your business from millions of offerings worldwide.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4th sections -->
+    <div class="container">
+        <div class="row">
+            <div class="col-8 mt-5 text-center">
+                <h1>Explore millions of offerings tailored to your business needs</h1>
+            </div>
+            <div class="col-4 mt-5">
+                <div class="row">
+                    <div class="col-6">
+                        <div>
+                            <h4 class="text-danger">200M+</h4>
+                            <h5> products</h5>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="text-danger">200M+</h4>
+                            <h5> products</h5>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div>
+                            <h4 class="text-danger">200M+</h4>
+                            <h5> products</h5>
+                        </div>
+                        <div class="mt-3">
+                            <h4 class="text-danger">200M+</h4>
+                            <h5> products</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <!-- 5th section -->
+    <div class="container">
+        <div id="Luxury" class="row  owl-carousel owl-theme mt-5">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xlg-12 mt-5">
+                <div class="d-flex ">
+                    <div class="mt-2">
+                        <img src="/static/images/Holiday Summer.png" alt="">
+                    </div>
+                    <div class="ms-4 mt-2 font">
+                        <p>Luxury resort at <br>
+                            the sea</p>
+                        <button type="button" class="botton3 mb-2">9,326 places</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xlg-12 mt-5 ">
+                <div class="d-flex ">
+                    <div class="">
+                        <img src="/static/images/Holiday Camp.png" alt="">
+                    </div>
+                    <div class="ms-4 mt-2 font">
+                        <p>Camping <br> amidst the wild
+                        </p>
+                        <button type="button" class="botton3 mb-2">9,326 places</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xlg-12 mt-5">
+                <div class="d-flex ">
+                    <div class="">
+                        <img src="/static/images/Holiday Snow.png">
+                    </div>
+                    <div class="ms-4 mt-2 font">
+                        <p>Luxury resort at <br> the sea
+                        </p>
+                        <button type="button" class="botton3 mb-2">9,326 places</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="text-center pro-icons   mt-5">
+            <i class="fa-solid fa-arrow-left  prev  me-3"></i>
+            <i class="fa-solid fa-arrow-right next icon2"></i>
+        </div>
+
+    </div>
+
+    <!-- 6th part -->
+    <section class=" container  mt-5 mb-5 bg-color">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <h2 class="project-adventure ms-5 mt-5">Discover your next business opportunity</h2>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container-fluid">
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item ms-5">
+                                <li class="nav-item mt-2">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </li>
+                                <a class="nav-link" href="#" id="featured"
+                                    onclick="filterCards('featured')">Featured</a>
+                                </li>
+                                <li class="nav-item ms-5">
+                                <li class="nav-item mt-2">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </li>
+                                <a class="nav-link" href="#" id="family-friendly" onclick="filterCards('family')">Top
+                                    ranking</a>
+                                </li>
+                                <li class="nav-item ms-5">
+                                <li class="nav-item mt-2">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </li>
+
+                                <a class="nav-link" href="#" id="on-sale" onclick="filterCards('sale')">New arrivals</a>
+                                </li>
+                                <li class="nav-item ms-5">
+                                <li class="nav-item mt-2">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </li>
+                                <a class="nav-link" href="#" id="sub-nav" onclick="filterCards('subnav')">Top deals</a>
+                                </li>
+
+                            </ul>
+                            <form class="d-flex" role="search">
+                                <input class="form-control me-2" type="search" placeholder="Recently added"
+                                    aria-label="Search">
+                            </form>
+                        </div>
+                    </div>
+                </nav>
+                <div class="row" id="card-container">
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item"
+                        data-category="featured family  sale subnav">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/boys_shirt1.jpg" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item"
+                        data-category="featured family  sale subnav">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/abaya1.jpg" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item"
+                        data-category="featured family  sale subnav">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/girl(1).webp" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item"
+                        data-category="featured family  sale">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/girl2.avif" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item"
+                        data-category="featured family">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/ju1.jpg" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item" data-category="featured">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/girl2.avif" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item" data-category="featured">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/shoes4.webp" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mb-5 mt-5 card-item"
+                        data-category="featured">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/shoes3.jpg" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item"
+                        data-category="featured family  sale">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/girl2.avif" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6 col-lg-3 col-xlg-3 mt-5 card-item" data-category="featured">
+                        <div class="shadow" style="width: 16rem;">
+                            <img src="/static/images/shoes4.webp" class="card-img-top" alt="...">
+                            <div class="card-body d-flex  mt-3">
+                                <div class="ms-1">
+                                    <h5 class="card-box">The grand resort</h5>
+                                    <p class="card-text">Karineside</p>
+                                </div>
+                                <div class="ms-3 box">
+                                    <h6 class="actual-price">$699</h6>
+                                    <h6 class="off-price">$548</h6>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex">
+                                <div>
+                                    <p class="ms-1 date">Tue, Jul 20 - Fri, Jul 23</p>
+                                </div>
+                                <div class="star d-flex">
+                                    <i class="fa-solid fa-star ms-4 mt-1  icons"></i>
+                                    <h5 class="">4.9</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="container mt-5 mb-5">
+            <div class="row">
+                <div class="col text-center">    
+                        <div class="">
+                            <p><b>E-Commerce-Ali-Baba</b> is your one stop shopping solution.A few clicks is all it takes</p>
+                            <a role="button" class="btn btn-outline-dark mt-3 mb-3 custom-btn" href="{% url 'storem' %}">Start Shopping</a>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7th part of this -->
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <h2 class="project-adventure  mt-5">Source direct-from-factory</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- its 2nd part -->
+
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xlg-4 mt-2">
+                <div class="c2" style="width: 18rem;">
+                    <img src="/static/images/manu4.jpg" class="card-img-top" height="250px" alt="...">
+                    <div class="card-body  mt-3 text-center">
+                        <h5 class="card-title">Connect with top_ranking</h5>
+                        <a href="">view more</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xlg-4 mt-2">
+                <div class="c2" style="width: 18rem;">
+                    <img src="/static/images/manufac_1.jpg" height="250px" class="card-img-top" alt="...">
+                    <div class="card-body  mt-3 text-center">
+                        <h5 class="card-title">Get Sample</h5>
+                        <a href="">view more</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xlg-4 mt-2">
+                <div class="c2" style="width: 18rem;">
+                    <img src="/static/images/manu2.jpg" height="250px" class="card-img-top" alt="...">
+                    <div class="card-body  mt-3 text-center">
+                        <h5 class="card-title">Take Factory Live Toure</h5>
+                        <a href="">view more</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8th part of this  -->
+    <section class="bg_dist ">
+        <div class="container mt-5 mb-5">
+            <div class="row ">
+                <div class="col discounts mt-5 mb-5 text-center">
+                    <h1 class="mt-2">Get tailored discounts, services, and tools for <br> your business stage.</h1>
+                    <p class="mt-3">Grow with curated benefits offered by the free Alibaba.com Membership, whether you
+                        are a small <br>
+                        business needing the essentials to start sourcing or a well-established enterprise looking for
+                        tools and <br> solutions for more complex orders.</p>
+                    <h3><a href="" class="mt-3 mb-5">Learn more</a></h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- slider part -->
+
+        <div class="container mb-5 bg-light">
+            <div class="row mb-5">
+                <div class="col mt-5 mb-5">
+                    <div id="carouselExample" class="carousel slide">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <div class="row mb-5">
+                                    <div class="col-1">
+
+                                    </div>
+                                    <div class="col-2">
+                                        <img src="/static/images/Dr.avif" class="d-block w-100 " alt="...">
+                                    </div>
+                                    <div class="col-3  mt-5">
+                                        <h5 class="ms-4">Dr. Sayed Ibrihim</h5>
+                                        <p class="ms-4">Founder of SprinJene</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <h5>“Alibaba.com is a game changer for small businesses like us. We were able to
+                                            find the exact product we needed and I don’t think we could have sourced
+                                            anything without Alibaba.com.”</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="row">
+                                    <div class="col-1">
+
+                                    </div>
+                                    <div class="col-2">
+                                        <img src="/static/images/Ron.avif" class="d-block w-100 " alt="...">
+                                    </div>
+                                    <div class="col-3  mt-5">
+                                        <h5 class="ms-4">Ron Williams and Tonja Williams</h5>
+                                        <p class="ms-4">Founder and CEO (respectively) of Ron Williams Fitness</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <h5>“Alibaba.com is a game changer for small businesses like us. We were able to
+                                            find the exact product we needed and I don’t think we could have sourced
+                                            anything without Alibaba.com.”</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="row">
+                                    <div class="col-1">
+
+                                    </div>
+                                    <div class="col-2">
+                                        <img src="/static/images/Eva.avif" class="d-block w-100 " alt="...">
+                                    </div>
+                                    <div class="col-3  mt-5">
+                                        <h5 class="ms-4">Eva Jane</h5>
+                                        <p class="ms-4">Founder of Eva Jane Beauty</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <h5>“Alibaba.com is a game changer for small businesses like us. We were able to
+                                            find the exact product we needed and I don’t think we could have sourced
+                                            anything without Alibaba.com.”</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev " type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next " type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 9th section of this -->
+    <section>
+        <div class="container mt-5 mb-5">
+            <div class="row">
+                <div class="col mt-5 text-center">
+                    <h1 class="mt-2">Ready to get started?</h1>
+                    <p class="mt-2">Explore millions of products from trusted suppliers by signing up today!</p>
+                    <button class="botton1 mt-3 mb-5" type="button"> Sign up </button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- foooter part of this website -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-column">
+                <h5>Get support</h5>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Live chat</a></li>
+                    <li><a href="#">Check order status</a></li>
+                    <li><a href="#">Refunds</a></li>
+                    <li><a href="#">Report abuse</a></li>
+                    <li><a href="#">Payments and protections</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Membership program</h5>
+                <ul>
+                    <li><a href="#">Safe and easy payments</a></li>
+                    <li><a href="#">Money-back policy</a></li>
+                    <li><a href="#">On-time shipping</a></li>
+                    <li><a href="#">After-sales protections</a></li>
+                    <li><a href="#">Product monitoring services</a></li>
+                    <li><a href="#">Source on Alibaba.com</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Request for Quotation</h5>
+                <ul>
+                    <li><a href="#">Membership program</a></li>
+                    <li><a href="#">Alibaba.com Logistics</a></li>
+                    <li><a href="#">Sales tax and VAT</a></li>
+                    <li><a href="#">Alibaba.com Reads</a></li>
+                    <li><a href="#">Sell on Alibaba.com</a></li>
+                    <li><a href="#">Start selling</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Get to know us</h5>
+                <ul>
+                    <li><a href="#">About Alibaba.com</a></li>
+                    <li><a href="#">Corporate responsibility</a></li>
+                    <li><a href="#">News center</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                    <li><a href="#">Download the app for suppliers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Social Media</h5>
+                <ul class="social-links">
+                    <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+
+        </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Trade on the go with the Alibaba.com app</p>
+            <p>© 1999-2024 Alibaba.com. 版权所有：杭州阿里巴巴海外信息技术有限公司</p>
+            <p>浙公网安备33010002000366 浙ICP备2024067534号-3</p>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+    <!-- jquery and owl-carousel link -->
+    <script src=" https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- owl carousel link -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script>
+
+        $(document).ready(function () {
+            // Initialize the carousel
+            var owl = $('#Luxury');
+            owl.owlCarousel({
+                items: 3, // Show 1 item at a time
+                loop: true, // Infinite looping
+                margin: 10, // Space between items
+                nav: false, // Disable default navigation
+                dots: true, // Enable dots
+                autoplay: false // Disable autoplay
+            });
+
+            // Custom Navigation Events
+            $('.next').click(function () {
+                owl.trigger('next.owl.carousel');
+            });
+
+            $('.prev').click(function () {
+                owl.trigger('prev.owl.carousel');
+            });
+        });
+    </script>
+
+    <script>
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.card-item');
+            cards.forEach(card => {
+                if (category === 'featured') {
+                    card.style.display = 'block';
+                } else if (category === 'family' && card.dataset.category.includes('family')) {
+                    card.style.display = 'block';
+                } else if (category === 'sale' && card.dataset.category.includes('sale')) {
+                    card.style.display = 'block';
+                } else if (category === 'subnav' && card.dataset.category.includes('subnav')) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+<script>
+    // Add this script to your JS file or directly into a <script> tag
+    window.onscroll = function () { makeHeaderSticky() };
+
+    var header = document.getElementById("header-page");
+    var sticky = header.offsetTop;
+
+    function makeHeaderSticky() {
+        if (window.pageYOffset > sticky) {
+            header.classList.add("sticky");
+        } else {
+            header.classList.remove("sticky");
+        }
+    }
+
+</script>
+
+
+
+      
+    <!-- Include Bootstrap JS (for responsiveness and dropdown functionality) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

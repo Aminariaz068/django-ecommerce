@@ -1,0 +1,420 @@
+/* Custom Styling for Navbar Logo and Name */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+}
+header{
+    position: sticky;
+  }
+
+
+.navbar-brand img {
+    width: 90px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+/* Adjust Button and Icon Size */
+.btn {
+    font-size: 1rem;
+}
+
+/* Styling for Buttons */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+/* Adjust Search Bar */
+.navbar .form-control {
+    width: 300px;
+}
+.bg-image {
+    position: relative; /* Required for ::before positioning */
+    background-image: url(./images/ali-baba-digital.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 85vh;
+    color: white;
+    z-index: 1; /* Ensure content remains on top */
+    overflow: hidden; /* Prevent pseudo-element overflow */
+}
+
+.bg-image::before {
+    content: ""; /* Necessary for pseudo-element */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Black with 50% opacity */
+    z-index: -1; /* Place behind content */
+}
+
+
+    .card_bg{
+        background-color: brown;
+        justify-content: space-around;
+
+    }
+    .c1{
+        background-color: brown; 
+    }
+    .card{
+        border: 2px solid white;
+       border-radius: 12px;
+    }
+    .card:hover {
+        background-color: rgb(82, 8, 8); /* Hover par color change */ 
+        color: white;
+    }
+
+    .botton3{
+        background-color:  #E6E8EC;
+        border: none;
+        border-radius: 50px;
+        padding-left: 13px;
+        padding-right: 13px;
+      }
+
+      .loading{
+        border-radius: 90px;
+        padding: px;
+        padding-left: 10px;
+        padding-right: 12px;
+        border: 2px , solid , #E6E8EC;
+      }
+      .bg-color{
+        background-color: #F4F5F6;
+        border-radius: 30px;
+        position: sticky;
+      }
+      .navbar ul li{
+        color: #777E90;
+      }
+      .actual-price{
+        color: #B1B5C3;
+      }
+      .off-price{
+        color: #58C27D;
+      }
+
+      .navbar ul li{
+        color: #777E90;
+      }
+      .actual-price{
+        color: #B1B5C3;
+      }
+      .off-price{
+        color: #58C27D;
+      }
+      .box{
+        border: 2px solid  #58C27D;
+        border-radius: 5px;
+         padding-left: 5px;
+         padding-right: 8px;
+      }
+      .card-box{
+        font-weight: 600;
+        font-size: 22px;
+      }
+      .star .icons{
+        color:  #FFD166;
+      }
+      
+      .shadow{
+        border-radius: 10px;
+      }
+      .date{
+        color: #777E90;
+      }
+
+        .c2{
+            border-radius: 30px;
+        }
+    .c2 img{
+        border-radius: 10px;
+    }
+.discounts h1{
+    color: brown;
+}
+.discounts p{
+    color: #777E90;
+    font-weight: 600;
+    font-size: 22px;
+}
+.bg_dist{
+    background-color: rgb(243, 225, 210);
+}
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: black; /* Replace with your desired color */
+}
+.bg-light{
+    border-radius: 10px;
+}
+.botton1{
+    padding: 12px;
+    border-radius: 90px;
+    color: white;
+    background-color: orangered;
+    border: none;
+  }
+/* footer code */
+/* Footer Styling */
+.footer {
+    background-color: #f8f8f8;
+    color: #555;
+    padding: 40px 20px;
+    font-size: 14px;
+    border-top: 1px solid #ccc;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.footer-column h5 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 5px;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #ff8c00; /* Hover effect color */
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links li a img {
+    width: 25px;
+    height: 25px;
+    transition: opacity 0.3s ease;
+}
+
+.social-links li a img:hover {
+    opacity: 0.7;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    color: #999;
+}
+
+.footer-bottom p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+/* Footer responsiveness */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .footer-column {
+        text-align: center;
+    }
+}
+
+
+/* Social Media Links Styling */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links li {
+    list-style: none;
+}
+
+.social-links li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 20px; /* Adjust size */
+    transition: color 0.3s ease;
+}
+
+.social-links li a:hover {
+    color: #ff8c00; /* Hover effect color */
+}
+
+/* Font Awesome icons size adjustment */
+.social-links li a i {
+    margin-right: 8px;
+}
+
+
+    /* sign_In
+
+/* Body Background for Sign-In Page */
+.signin-page {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    font-family: 'Arial', sans-serif;
+}
+
+/* Centered Container */
+.signin-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+}
+
+/* Card Styling */
+.signin-card {
+    border: none;
+    border-radius: 10px;
+}
+
+/* Form Field Focus */
+.signin-card input:focus {
+    border-color: #2575fc !important;
+    box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+}
+
+/* Sign In Button Hover */
+.btn-primary:hover {
+    background-color: #004aad;
+    border-color: #004aad;
+}
+
+/* Link Styling */
+a.text-secondary:hover {
+    text-decoration: underline;
+}
+
+a.text-primary:hover {
+    text-decoration: underline;
+}
+
+/* sign_up pages */
+/* Body Background for Sign-Up Page */
+.signup-body {
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+    font-family: 'Arial', sans-serif;
+}
+
+/* Centered Container */
+.signup-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+}
+
+/* Card Styling */
+.signup-card {
+    border: none;
+    border-radius: 15px;
+}
+
+/* Form Field Focus */
+.signup-card input:focus {
+    border-color: #ff5e62 !important;
+    box-shadow: 0 0 5px rgba(255, 94, 98, 0.5);
+}
+
+/* Sign-Up Button Hover */
+.btn-success:hover {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+/* Link Styling */
+a.text-primary:hover {
+    text-decoration: underline;
+}
+/* log_out page css */
+/* Logout Page Background */
+.logout-page {
+    background: linear-gradient(to right, #e66465, #9198e5);
+    font-family: 'Arial', sans-serif;
+}
+
+/* Logout Container Styling */
+.logout-container {
+    background-color: #fefefe;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+/* Buttons Hover Effects */
+.btn-primary:hover {
+    background-color: #004085;
+    border-color: #003768;
+}
+
+.btn-secondary:hover {
+    background-color: #6c757d;
+    border-color: #5a6268;
+}
+
+.sticky {
+    position: fixed;
+    top: 0;
+    background-color: #8d919c;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sticky + .content {
+    padding-top: 60px; /* Height of the header */
+  }
+
+
+
+
+
+  
+
+
+
+
+  

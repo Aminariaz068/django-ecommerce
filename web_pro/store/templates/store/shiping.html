@@ -1,0 +1,11 @@
+<h2>Choose a Shipping Option</h2>
+<form method="post">
+    {% csrf_token %}
+    {% for option in shipping_options %}
+        <label>
+            <input type="radio" name="shipping_option" value="{{ option.id }}" required>
+            {{ option.name }} - ${{ option.cost }} ({{ option.estimated_delivery }})
+        </label><br>
+    {% endfor %}
+    <button type="submit">Continue to Checkout</button>
+</form>

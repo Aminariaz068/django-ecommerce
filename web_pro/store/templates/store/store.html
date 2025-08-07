@@ -1,0 +1,100 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<style type="text/css">
+  .store-heading {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+
+  .card-container {
+    margin: 20px 0;
+  }
+
+  .card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-img-top {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    height: 250px;
+    object-fit: cover;
+  }
+
+  .card-body {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+    color: #333;
+  }
+
+  .card-text {
+    color: #555;
+    font-size: 1rem;
+    margin: 10px 0;
+  }
+
+  .price-label {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #007bff;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+
+  .btn-primary {
+    margin-top: 15px;
+    background-color: #007bff;
+    border-color: #007bff;
+    font-size: 1rem;
+    padding: 10px 20px;
+    border-radius: 5px;
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+  }
+</style>
+
+<div class="container text-center">
+  <h1 class="store-heading">Store</h1>
+  <hr>
+
+  <div class="row">
+    {% for product in store_item %}
+    <div class="col-lg-4 col-md-6 card-container">
+      <div class="card">
+        <img class="card-img-top" src="{{ product.image.url }}" alt="{{ product.name }}">
+        <div class="card-body">
+          <h4 class="card-title">{{ product.name }}</h4>
+          <p class="card-text">{{ product.description }}</p>
+          <span class="price-label">Price: {{ product.price }}</span>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="obj_id" value="{{ product.id }}">
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
